@@ -13,8 +13,11 @@ def main():
 
     for l in lambdas:
         for f in fracs:
+            print(f"Extracting weights for l={l}, f={f}")
             subdir = f"dend_ann_local_rfs_c_frac{f}_lamp{l}/"
             for i in range(5):
                 filename = f"model_sigma_0.0_trial_{i}_dends_{D}_soma_{S}.keras"
                 model = keras.models.load_model(path + subdir +filename)
                 model.save_weights(f"../weights/{filename}.weights.h5")
+                print(f"Successfully extracted weights for l={l}, f={f}")
+
